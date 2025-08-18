@@ -26,7 +26,7 @@ const FormularioColores = () => {
               </Button>
             </Form>
           </div>
-          <div className="col-12 col-md-6 col-lg-12 bg-white py-4"></div>
+          <div className="col-12 col-md-12 col-lg-12 bg-white py-4"></div>
         </div>
       </div>
     </section>

@@ -19,3 +19,16 @@ main{
     top: 95px;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
 }
+/*Media query para dispositivos mobiles*/
+@media (max-width: 768px){
+    .button-form{
+        top: 45px;
+        right: 115px;
+    }
+}
+/*Para tablets*/
+@media(min-width: 769px) and (max-width: 1024px){
+    .button-form{
+        top: 95px;
+    }
+}
