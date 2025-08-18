@@ -1,9 +1,15 @@
 import { useState } from "react";
+import Footer from "./components/Footer";
+import FormularioColores from "./components/FormularioColores";
 
 function App() {
   return (
     <>
-      <h1>Hola Mundo!</h1>
+      <main className="container py-2">
+        <h1>Hola mundo!</h1>
+        <FormularioColores></FormularioColores>
+      </main>
+      <Footer></Footer>
     </>
   );
 }
