@@ -6,7 +6,6 @@ function App() {
   return (
     <>
       <main className="container py-2">
-        <h1>Hola mundo!</h1>
         <FormularioColores></FormularioColores>
       </main>
       <Footer></Footer>
