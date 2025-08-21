@@ -2,13 +2,13 @@ import React from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 
-const CardColores = (props) => {
+const CardColores = ({ color }) => {
   return (
-    <Card className="border border-white">
+    <Card className="border border-white mt-3">
       <Card.Body>
-        <Card.Title>Nombre Color</Card.Title>
+        <Card.Title>{color}</Card.Title>
         <Card.Body className="container-form d-flex justify-content-center">
-          <div className="color"></div>
+          <div className="color" style={{ backgroundColor: color }}></div>
         </Card.Body>
         <Button variant="danger" className="mt-2 float-end">
           Borrar

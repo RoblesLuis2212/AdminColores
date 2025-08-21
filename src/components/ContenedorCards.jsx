@@ -1,18 +1,14 @@
 import CardColores from "./Card";
 
-const ContenedorCards = () => {
+const ContenedorCards = (props) => {
   return (
-    <section className="container mt-3">
-      <div className="row border border-light">
-        <div className="col-12 col-md-4">
-          <CardColores color="red"></CardColores>
-        </div>
-        <div className="col-12 col-md-4">
-          <CardColores color="blue"></CardColores>
-        </div>
-        <div className="col-12 col-md-4">
-          <CardColores color="green"></CardColores>
-        </div>
+    <section className="container mt-4">
+      <div className="row">
+        {props.color.map((color, indice) => (
+          <div className="col-12 col-md-4">
+            <CardColores key={indice} color={color}></CardColores>
+          </div>
+        ))}
       </div>
     </section>
   );

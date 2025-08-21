@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import "../index.css";
 import { useForm } from "react-hook-form";
+import ContenedorCards from "./ContenedorCards";
 
 const FormularioColores = () => {
   //Validacion del formulario
@@ -17,6 +18,10 @@ const FormularioColores = () => {
     JSON.parse(localStorage.getItem("colorKey")) || [];
 
   const [colores, setColor] = useState(coloresLocalStorage);
+
+  useEffect(() => {
+    localStorage.setItem("colorKey", JSON.stringify(colores));
+  }, [colores]);
 
   const postValidaciones = (data) => {
     setColor([...colores, data.color]);
@@ -67,6 +72,7 @@ const FormularioColores = () => {
           <div className="col-12 col-md-12 col-lg-12 bg-white py-4"></div>
         </div>
       </div>
+      <ContenedorCards color={colores}></ContenedorCards>
     </section>
   );
 };

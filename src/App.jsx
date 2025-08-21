@@ -9,7 +9,6 @@ function App() {
     <>
       <main className="container py-2">
         <FormularioColores></FormularioColores>
-        <ContenedorCards></ContenedorCards>
       </main>
       <Footer></Footer>
     </>
