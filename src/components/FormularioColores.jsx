@@ -32,7 +32,7 @@ const FormularioColores = () => {
   };
 
   const postValidaciones = (data) => {
-    colorRepetido(data.color.trim());
+    colorRepetido(data.color.trim().toLowerCase());
     reset();
   };
 
