@@ -1,9 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import "../index.css";
+import { useForm } from "react-hook-form";
 
 const FormularioColores = () => {
+  //Validacion del formulario
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
+
+  const coloresLocalStorage =
+    JSON.parse(localStorage.getItem("colorKey")) || [];
+
+  const [colores, setColor] = useState(coloresLocalStorage);
+
+  const postValidaciones = (data) => {
+    setColor([...colores, data.color]);
+    reset();
+  };
+
   return (
     <section className="mt-3">
       <div className="container border rounded bg-white border border-light">
@@ -13,9 +32,28 @@ const FormularioColores = () => {
             <div className="color"></div>
           </div>
           <div className="col-12 col-md-6 col-lg-8">
-            <Form>
+            <Form onSubmit={handleSubmit(postValidaciones)}>
               <Form.Group className="mb-3 mt-5">
-                <Form.Control type="text" placeholder="ingrese un color" />
+                <Form.Control
+                  type="text"
+                  placeholder="ingrese un color"
+                  {...register("color", {
+                    required: "El campo color es un dato requerido",
+                    minLength: {
+                      value: 3,
+                      message:
+                        "El nombre del color debe contener minimo 3 caracteres",
+                    },
+                    maxLength: {
+                      value: 10,
+                      message:
+                        "El nombre del color debe contener maximo 10 caracteres",
+                    },
+                  })}
+                />
+                <Form.Text className="text-danger">
+                  {errors.color?.message}
+                </Form.Text>
               </Form.Group>
               <Button
                 variant="success"
