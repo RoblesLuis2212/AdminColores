@@ -33,13 +33,18 @@ const FormularioColores = () => {
     setColor(buscarColor);
   };
 
+  const ultimoColor = colores.at(-1);
+
   return (
     <section className="mt-3">
       <div className="container border rounded bg-white border border-light">
         <h3 className="text-black">Administrar Colores</h3>
         <div className="row container-form border border-light">
           <div className="col-12 col-md-6 col-lg-4 py-4 d-flex justify-content-center">
-            <div className="color"></div>
+            <div
+              className="color"
+              style={{ backgroundColor: ultimoColor }}
+            ></div>
           </div>
           <div className="col-12 col-md-6 col-lg-8">
             <Form onSubmit={handleSubmit(postValidaciones)}>
