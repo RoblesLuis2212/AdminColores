@@ -23,8 +23,16 @@ const FormularioColores = () => {
     localStorage.setItem("colorKey", JSON.stringify(colores));
   }, [colores]);
 
+  const colorRepetido = (nombreColor) => {
+    if (colores.includes(nombreColor)) {
+      alert("El color ingresado ya esta en la lista");
+      return;
+    }
+    setColor([...colores, nombreColor]);
+  };
+
   const postValidaciones = (data) => {
-    setColor([...colores, data.color]);
+    colorRepetido(data.color.trim());
     reset();
   };
 
@@ -33,7 +41,7 @@ const FormularioColores = () => {
     setColor(buscarColor);
   };
 
-  const ultimoColor = colores.at(-1);
+  const ultimoColor = colores.at(-1); //Obtenemos el ultimo color almacenado en el local storage
 
   return (
     <section className="mt-3">
