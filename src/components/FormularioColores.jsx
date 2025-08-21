@@ -28,6 +28,11 @@ const FormularioColores = () => {
     reset();
   };
 
+  const borrarColor = (nombreColor) => {
+    const buscarColor = colores.filter((itemColor) => itemColor != nombreColor);
+    setColor(buscarColor);
+  };
+
   return (
     <section className="mt-3">
       <div className="container border rounded bg-white border border-light">
@@ -72,7 +77,10 @@ const FormularioColores = () => {
           <div className="col-12 col-md-12 col-lg-12 bg-white py-4"></div>
         </div>
       </div>
-      <ContenedorCards color={colores}></ContenedorCards>
+      <ContenedorCards
+        color={colores}
+        borrarColor={borrarColor}
+      ></ContenedorCards>
     </section>
   );
 };

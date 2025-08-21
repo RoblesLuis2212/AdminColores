@@ -6,7 +6,11 @@ const ContenedorCards = (props) => {
       <div className="row">
         {props.color.map((color, indice) => (
           <div className="col-12 col-md-4">
-            <CardColores key={indice} color={color}></CardColores>
+            <CardColores
+              key={indice}
+              color={color}
+              borrarColor={props.borrarColor}
+            ></CardColores>
           </div>
         ))}
       </div>
